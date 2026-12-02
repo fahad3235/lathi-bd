@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lathi Khela BD — লাঠি খেলা</title>
+<meta name="description" content="Lathi Khela BD — offline bilingual guide to Bangladesh's traditional stick-fighting martial art: history, moves, lathi sizing, practice timer and quiz.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <p class="kicker" data-i18n="heroKicker">Traditional martial art of Bengal</p>
+      <button id="lang-btn" class="lang-btn" type="button">বাংলা</button>
+    </div>
+    <h1 data-i18n="heroTitle">Lathi Khela</h1>
+    <p class="hero-sub" data-i18n="heroSub">The stick game of Bengal — lathials, bamboo lathis, drums and discipline. Learn its history, its moves, and how to practise it safely.</p>
+    <div class="facts">
+      <div class="fact"><strong data-i18n="factLathi">6–8 ft lathi</strong><span data-i18n="factLathiSub">male bamboo, iron rings</span></div>
+      <div class="fact"><strong data-i18n="factKushtia">Kushtia convention</strong><span data-i18n="factKushtiaSub">annual until 1989</span></div>
+      <div class="fact"><strong data-i18n="factFestival">500 lathials</strong><span data-i18n="factFestivalSub">25 teams, Jan 2016</span></div>
+      <div class="fact"><strong data-i18n="factUnesco">UNESCO Dhaka 2017</strong><span data-i18n="factUnescoSub">Traditional Games of Bangladesh</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs wrap" aria-label="Sections">
+  <button class="tab-btn active" data-tab="guide" type="button" data-i18n="tabGuide">Guide</button>
+  <button class="tab-btn" data-tab="moves" type="button" data-i18n="tabMoves">Moves</button>
+  <button class="tab-btn" data-tab="size" type="button" data-i18n="tabSize">Size Finder</button>
+  <button class="tab-btn" data-tab="practice" type="button" data-i18n="tabPractice">Practice</button>
+  <button class="tab-btn" data-tab="quiz" type="button" data-i18n="tabQuiz">Quiz</button>
+</nav>
+
+<main class="wrap">
+  <!-- GUIDE -->
+  <section class="tab-panel active" id="tab-guide">
+    <h2 data-i18n="guideIntroTitle">What is lathi khela?</h2>
+    <p data-i18n="guideIntro">Lathi khela (লাঠি খেলা) is a traditional Bengali martial art — a kind of stick fighting practised in Bangladesh and West Bengal. Lathi means stick, khela means game. A practitioner is called a lathial. There are no fixed rules: styles, rules and characteristics vary across the country, and troupes create their own. Today it survives mostly as performance — two lathials sparring in choreographed sequences at festivals, weddings, Eid, Puja, Ashura and Sankranti.</p>
+
+    <h2 data-i18n="timelineTitle">Timeline</h2>
+    <ol id="timeline-list" class="timeline"></ol>
+
+    <h2 data-i18n="lathiTitle">The lathi itself</h2>
+    <p data-i18n="lathiText">A typical lathi is made of male bamboo, sometimes bound at short intervals with iron rings, and measures 6 to 8 feet (2 to 2.4 m). A shorter stick, the bari, is wielded like a baton. In the past, sticks could be paired with shields, as still seen in nori bari demonstrations. Matches are usually one-on-one, but the art includes mock group fights — baoi jhak — and weapon forms such as dao khela and fara khela.</p>
+
+    <h2 data-i18n="proverbTitle">The proverb</h2>
+    <blockquote data-i18n="proverbText">“Jiski lathi uski bhains” — whoever holds the stick owns the buffalo.</blockquote>
+
+    <h2 data-i18n="glossaryTitle">Glossary</h2>
+    <div id="glossary-list" class="glossary"></div>
+
+    <h2 data-i18n="districtsTitle">Where the troupes come from</h2>
+    <p data-i18n="districtsText">Districts whose troupes took part in the January 2016 Kushtia festival:</p>
+    <div id="district-chips" class="chips"></div>
+
+    <h2 data-i18n="safetyTitle">Safety &amp; etiquette</h2>
+    <p data-i18n="safetyIntro">Lathi khela is a living heritage. Practise it with respect — and with care.</p>
+    <ul id="safety-list" class="safety"></ul>
+  </section>
+
+  <!-- MOVES -->
+  <section class="tab-panel" id="tab-moves">
+    <h2 data-i18n="movesTitle">Moves &amp; forms</h2>
+    <p data-i18n="movesSub">6 documented performance forms + 6 foundational drills. Tap a card for its tip.</p>
+    <div class="controls">
+      <input id="move-search" type="search" data-i18n-ph="searchPh" placeholder="Search moves… (try &quot;spin&quot; or &quot;ঘূর্ণন&quot;)" aria-label="Search moves">
+      <select id="move-cat" aria-label="Category">
+        <option value="all" data-i18n="allCats">All categories</option>
+        <option value="strike" data-i18n="catStrike">Strikes</option>
+        <option value="defence" data-i18n="catDefence">Defence</option>
+        <option value="footwork" data-i18n="catFootwork">Footwork</option>
+        <option value="performance" data-i18n="catPerformance">Performance</option>
+      </select>
+      <select id="move-diff" aria-label="Level">
+        <option value="0" data-i18n="allDiff">Any level</option>
+        <option value="1" data-i18n="diff1">Beginner</option>
+        <option value="2" data-i18n="diff2">Intermediate</option>
+        <option value="3" data-i18n="diff3">Advanced</option>
+      </select>
+      <label class="fav-only"><input id="fav-only" type="checkbox"> <span data-i18n="favOnly">Favourites only</span></label>
+    </div>
+    <p id="move-count" class="count" data-testid="move-count"></p>
+    <div id="moves-grid" class="moves-grid"></div>
+  </section>
+
+  <!-- SIZE FINDER -->
+  <section class="tab-panel" id="tab-size">
+    <h2 data-i18n="sizeTitle">Find your lathi size</h2>
+    <p data-i18n="sizeSub">Rule of thumb: a lathi about 110% of your height, inside the traditional 6–8 ft band. This is planning guidance, not a standard — your ustad’s word comes first.</p>
+    <div class="form-row">
+      <label for="height-input" data-i18n="heightLabel">Your height (cm)</label>
+      <input id="height-input" type="number" inputmode="numeric" min="100" max="220" data-i18n-ph="heightPh" placeholder="e.g. 170">
+      <button id="size-btn" class="btn" type="button" data-i18n="sizeBtn">Find my size</button>
+    </div>
+    <div id="size-result" aria-live="polite"></div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="tab-panel" id="tab-practice">
+    <h2 data-i18n="practiceTitle">Practice timer</h2>
+    <p data-i18n="practiceSub">Pick a drill, set work / rest / rounds, and run the session. Finished sessions are logged — your streak counts days you practised.</p>
+    <div class="form-grid">
+      <label><span data-i18n="drillLabel">Drill</span><select id="drill-select"></select></label>
+      <label><span data-i18n="workLabel">Work (seconds, 10–300)</span><input id="work-input" type="number" min="10" max="300" value="60"></label>
+      <label><span data-i18n="restLabel">Rest (seconds, 5–120)</span><input id="rest-input" type="number" min="5" max="120" value="20"></label>
+      <label><span data-i18n="roundsLabel">Rounds (1–12)</span><input id="rounds-input" type="number" min="1" max="12" value="5"></label>
+    </div>
+    <p id="timer-error" class="error" aria-live="polite"></p>
+    <div class="timer-box">
+      <div id="timer-display"><p class="timer-idle" data-testid="timer-idle">—</p></div>
+      <div class="timer-btns">
+        <button id="start-btn" class="btn" type="button" data-i18n="startBtn">Start session</button>
+        <button id="pause-btn" class="btn ghost" type="button" disabled data-i18n="pauseBtn">Pause</button>
+      </div>
+    </div>
+    <h3 data-i18n="logTitle">Your practice log</h3>
+    <p id="log-stats" class="count"></p>
+    <div id="log-list"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="tab-panel" id="tab-quiz">
+    <h2 data-i18n="quizTitle">Lathi Khela quiz</h2>
+    <p data-i18n="quizSub">10 questions from the guide. Best score is saved on this device.</p>
+    <p id="quiz-best" class="count" data-testid="quiz-best"></p>
+    <div id="quiz-start-box">
+      <button id="quiz-start-btn" class="btn" type="button" data-i18n="quizStart">Start quiz</button>
+    </div>
+    <div id="quiz-play" style="display:none">
+      <p id="quiz-qnum" class="count"></p>
+      <p id="quiz-qtext" class="quiz-q"></p>
+      <div id="quiz-options" class="quiz-opts"></div>
+      <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+      <button id="quiz-next" class="btn" type="button" style="display:none">Next</button>
+    </div>
+    <div id="quiz-result" style="display:none"></div>
+  </section>
+
+  <!-- DATA -->
+  <section class="data-box">
+    <button id="export-btn" class="btn ghost" type="button" data-i18n="exportBtn">Export my data</button>
+    <button id="import-btn" class="btn ghost" type="button" data-i18n="importBtn">Import data</button>
+    <input id="import-file" type="file" accept="application/json" hidden>
+    <button id="erase-btn" class="btn danger" type="button" data-i18n="eraseBtn">Erase everything</button>
+    <p id="data-msg" class="count" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p data-i18n="footer">100% offline · no accounts · data stays on this device. Educational guide — not a substitute for training with a qualified ustad. Facts verified Dec 2026 (see README).</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
